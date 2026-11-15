@@ -52,13 +52,12 @@ the site rebuilds itself in about a minute.
 
 ### Tool induction forms
 
-The main link is one combined printable form for petrol and electric strimmers,
+The main link is one combined online form for petrol and electric strimmers,
 petrol and electric hedge cutters, and the Cobra CHIP650L petrol wood chipper.
-The combined Google Form was created for the original four tools in the
-RVAS account but is not yet published; do not publish it until its content matches
-the current five-tool PDF. Its `url` value in
-`data/tool_induction.json` is intentionally empty; the page shows the printable
-form as its primary action until a verified public responder URL is added.
+The combined Google Form in the RVAS account was updated and published on
+15 November 2026. Its nine safety groups and five tool outcomes match the
+current PDF. The verified public responder URL and printable PDF link are in
+`data/tool_induction.json`.
 The combined form collects details, shared safety confirmations and a typed
 sign-off once, with no date-entry fields. For each tool, members choose:
 
@@ -71,18 +70,21 @@ Practice under observation is not a blanket requirement for experienced members.
 These choices let the team identify who wants support; they are not automatic
 permission for solo use.
 
-The combined form keeps responses private. Respondent email copies are **Off**;
-the webpage must not promise an automatic emailed copy.
+The combined form collects a responder-entered email and saves responses to a
+private sheet in the RVAS Drive folder **Tool Library – Inductions**. Native
+new-response notifications are enabled for `rvascontact@gmail.com`.
+Respondent email copies are **Off**; the webpage must not promise an automatic
+emailed copy. Response summaries, editing and the one-response limit are disabled.
 
 The longer individual forms and printable checklists remain in the collapsed
 **Individual checklists** section. Their public responder URLs and manual links
 are in `data/tool_checklists.json`. Never substitute edit links or response
-spreadsheet links. Each existing individual form collects a responder-entered email, has response
+spreadsheet links. Each individual form collects a responder-entered email, has response
 copies set to **Always**, and saves to a private response sheet in the RVAS Drive
 folder **Tool Library – Inductions**. Response summaries and response editing are
 disabled. Members complete the forms in the first person and enter their own typed
 sign-off. There are no demonstrator name or sign-off fields.
-In the existing individual forms, **Responses → More → Get email notifications for new responses** is
+In all five individual forms, **Responses → More → Get email notifications for new responses** is
 enabled while signed in as `rvascontact@gmail.com`, so the RVAS team can review
 submissions from that inbox. A notification does not itself approve solo use.
 The brush cutter and chainsaw forms have been withdrawn from public use.
@@ -105,13 +107,11 @@ actual machine. The checklist specifies a 16 m bystander distance (the manual's
 before clearing or opening the machine. The PPE note makes clear that a mesh visor
 alone does not replace goggles. Generator scripts and source snapshots are in the
 parent `RVAS_Tool_Forms` working folder.
-The chipper currently has a printable form only on the website. Its online form
-setup was started in the existing RVAS Apps Script project, but completion and
-response settings could not be verified while Chrome was in use. Its `url` stays
-empty until the responder link, email collection, receipts and private response
-destination are checked. The shortcode omits empty online links. The printable
-record asks members to return it to the Tool Librarian, without promising an
-automated copy.
+The chipper online form was published and verified on 15 November 2026. All
+43 items, including 22 numbered safety checks, match its definition. Its
+responder-entered email, **Always** response copies, RVAS notifications and
+private response sheet are configured as for the other individual forms.
+The printable record asks members to return it to the Tool Librarian.
 
 ### Garden animation
 
