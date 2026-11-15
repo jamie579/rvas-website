@@ -1,7 +1,7 @@
 +++
 title = 'Tool Library'
-description = 'One combined induction form and instruction manuals for RVAS strimmers and hedge cutters.'
-lead = 'One form for all four tools, with support to suit your experience.'
+description = 'One combined induction form and instruction manuals for RVAS strimmers, hedge cutters and the Cobra CHIP650L wood chipper.'
+lead = 'One form for all five tools, with support to suit your experience.'
 +++
 
 Use the combined printable form to complete your details and sign off once. For each tool, tell us whether you feel ready to use it, would like a demonstration or refresher, would like supported practice, or do not plan to use it. Experienced users and complete beginners are both welcome.

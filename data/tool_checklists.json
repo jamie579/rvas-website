@@ -65,5 +65,20 @@
       }
     ],
     "manual_note": "For the STIHL long-reach hedge cutter, read the motor, attachment and battery instructions together."
+  },
+  {
+    "title": "Petrol wood chipper",
+    "url": "",
+    "points": 22,
+    "restricted": "no",
+    "pdf": "/downloads/rvas-petrol-wood-chipper-checklist.pdf",
+    "manuals": [
+      {
+        "title": "Cobra CHIP650L / CHIP650LE",
+        "url": "https://www.thegreenreaper.co.uk/cdn/shop/files/cobra-chip650l-chipper-manual.pdf?v=5462764274379647550",
+        "note": "Use the CHIP650L recoil-start instructions and the engine manual supplied with the machine."
+      }
+    ],
+    "ppe_note": "For the chipper, wear goggles as well as the other protection specified in its manual. A mesh visor alone does not replace goggles."
   }
 ]
