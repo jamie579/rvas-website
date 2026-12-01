@@ -10,56 +10,76 @@ enableRobotsTXT = true
 
 [menus]
   [[menus.main]]
+    identifier = 'society'
+    name = 'The society'
+    weight = 1
+  [[menus.main]]
+    identifier = 'growing'
+    name = 'On the plots'
+    weight = 2
+  [[menus.main]]
+    identifier = 'diary'
+    name = 'News & dates'
+    weight = 3
+  [[menus.main]]
     name = 'About us'
     pageRef = '/about'
+    parent = 'society'
     weight = 10
   [[menus.main]]
     name = 'Our history'
     pageRef = '/history'
+    parent = 'society'
     weight = 20
   [[menus.main]]
     name = 'Community'
     pageRef = '/community'
+    parent = 'society'
     weight = 30
   [[menus.main]]
     name = 'Permaculture'
     pageRef = '/permaculture'
+    parent = 'growing'
     weight = 35
   [[menus.main]]
     name = 'Developments'
     pageRef = '/developments'
+    parent = 'society'
     weight = 40
-  [[menus.main]]
-    name = 'Join us'
-    pageRef = '/join'
-    weight = 50
   [[menus.main]]
     name = 'Get involved'
     pageRef = '/get-involved'
+    parent = 'growing'
     weight = 55
   [[menus.main]]
     name = 'Volunteer'
     pageRef = '/volunteer'
+    parent = 'growing'
     weight = 56
   [[menus.main]]
     name = 'Tool Library'
     pageRef = '/tool-library'
+    parent = 'growing'
     weight = 57
   [[menus.main]]
     name = 'News'
     pageRef = '/news'
+    parent = 'diary'
     weight = 60
   [[menus.main]]
     name = 'Calendar'
     pageRef = '/calendar'
+    parent = 'diary'
     weight = 65
   [[menus.main]]
     name = 'Gallery'
     pageRef = '/gallery'
+    parent = 'society'
     weight = 70
   [[menus.main]]
     name = 'Constitution'
     pageRef = '/constitution'
+    parent = 'society'
     weight = 80
   [[menus.main]]
     name = 'Contact'

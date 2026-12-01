@@ -3,6 +3,7 @@
   <div class="wrap wrap-narrow">
     <div class="paper">
       <header class="page-header">
+        {{ partial "section-trail.html" . }}
         <h1>{{ .Title }}</h1>
         {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
       </header>

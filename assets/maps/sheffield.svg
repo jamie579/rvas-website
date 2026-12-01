@@ -1,0 +1,63 @@
+{{- $local := eq .view "roscoe" -}}
+{{- $labelled := ne .view "ground" -}}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none">
+  <title>{{ if $local }}The Rivelin at Roscoe{{ else }}Sheffield’s five rivers{{ end }}</title>
+  <desc>{{ if $labelled }}The ring marks the approximate area of Roscoe Plantation Allotments in the Rivelin Valley. {{ end }}The Rivelin runs into the Loxley at Malin Bridge. Contains OS data © Crown copyright and database right 2026.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" x="24" y="4" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#9aab8d" stroke-width=".7" stroke-dasharray="1.2 3"/></pattern>
+  </defs>
+  <g{{ if $local }} transform="translate({{ .roscoe.x }} {{ .roscoe.y }}) scale({{ .roscoe.zoom }}) translate(-{{ .roscoe.x }} -{{ .roscoe.y }})"{{ end }}>
+  {{ if $labelled }}<rect width="600" height="400" fill="#eef0df"/><rect width="600" height="400" fill="url(#grid)"/>{{ end }}
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="{{ .geometry.relief.minor }}" stroke="#95a580" stroke-width="{{ if $local }}.45{{ else }}.78{{ end }}" opacity=".55"/>
+    <path d="{{ .geometry.relief.major }}" stroke="#849670" stroke-width="{{ if $local }}.7{{ else }}1.08{{ end }}" opacity=".7"/>
+    {{ range $name, $course := .geometry.rivers }}
+    <path d="{{ $course }}" stroke="{{ if eq $name "River Rivelin" }}#176260{{ else }}#497978{{ end }}" stroke-width="{{ if eq $name "River Rivelin" }}{{ cond $local 1.6 3.2 }}{{ else }}{{ cond $local 1 2 }}{{ end }}"/>
+    {{ end }}
+  </g>
+  {{ if $labelled }}
+  <circle cx="287" cy="151" r="{{ cond $local 1.6 3.2 }}" fill="#313f32" stroke="#f4f3e7" stroke-width="{{ cond $local 0.65 1.4 }}"/>
+  <circle cx="{{ .roscoe.x }}" cy="{{ .roscoe.y }}" r="{{ .roscoe.radius }}" fill="#dfad67" fill-opacity=".23" stroke="#854523" stroke-width="{{ cond $local 0.7 2 }}" stroke-dasharray="{{ if $local }}2 1.4{{ else }}4 3{{ end }}"/>
+  {{ end }}
+  </g>
+  {{ if $labelled }}
+  <g font-family="Georgia, serif" font-style="italic" font-size="20" fill="#315a5b" stroke="#eef0df" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">
+    {{ if $local }}
+    <text transform="translate(91 39) rotate(3)">Loxley</text>
+    <text transform="translate(42 284) rotate(-13)" font-size="27" fill="#154c45">River Rivelin</text>
+    {{ else }}
+    <text transform="translate(129 94) rotate(27)">Loxley</text>
+    <text transform="translate(116 246) rotate(-13)" font-size="25" fill="#154c45">Rivelin</text>
+    <text transform="translate(483 160) rotate(-53)">Don</text>
+    <text transform="translate(216 312) rotate(-17)">Porter Brook</text>
+    <text transform="translate(401 338) rotate(-54)">Sheaf</text>
+    {{ end }}
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#304135" stroke="#eef0df" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">
+    {{ if $local }}
+    <text x="353" y="49" font-size="15" text-anchor="middle">Malin Bridge</text>
+    {{ else }}
+    <text x="283" y="135" font-size="13" text-anchor="middle">Malin Bridge</text>
+    <text x="402" y="240" font-family="Georgia, serif" font-size="22" text-anchor="end">Sheffield</text>
+    {{ end }}
+  </g>
+  <g transform="translate({{ .roscoe.x }} {{ .roscoe.y }})" fill="#783d21" font-family="Georgia, serif" stroke="#f4f2df" stroke-width="5" stroke-linejoin="round" paint-order="stroke">
+    {{ if $local }}
+    <path d="M54 28l15 13h10" fill="none" stroke="#854523" stroke-width="1.7"/>
+    <text x="86" y="48" font-size="25">Roscoe Plantation<tspan x="86" dy="26">Allotments</tspan></text>
+    {{ else }}
+    <path d="M-20 -3l-12 -11h-10" fill="none" stroke="#854523" stroke-width="1.6"/>
+    <text x="-48" y="-8" font-size="22" text-anchor="end">Roscoe allotments</text>
+    {{ end }}
+  </g>
+  <g transform="translate({{ cond $local 520 556 }} 29)" stroke="#4a5943" fill="#4a5943">
+    <text y="0" text-anchor="middle" stroke="none" font-family="system-ui, sans-serif" font-size="13">N</text>
+    <path d="M0 5L-4.5 23 0 19 4.5 23Z" fill="#eef0df"/><path d="M0 5L-4.5 23 0 19Z"/>
+  </g>
+  {{ $bar := cond $local (mul 40 .roscoe.zoom) 80 }}
+  <g transform="translate({{ sub 576 $bar }} 374)" fill="#42533d" font-family="system-ui, sans-serif" font-size="12">
+    <path d="M0 -5V0H{{ $bar }}V-5M{{ div $bar 2 }} 0V-3" stroke="#42533d" stroke-width="1.4" fill="none"/>
+    <text y="-9">0</text><text x="{{ $bar }}" y="-9" text-anchor="end">{{ if $local }}1{{ else }}2{{ end }} km</text>
+  </g>
+  {{ end }}
+</svg>

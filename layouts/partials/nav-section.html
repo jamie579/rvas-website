@@ -1,0 +1,9 @@
+{{- $here := .RelPermalink -}}
+{{- $section := "" -}}
+{{- range site.Menus.main -}}
+  {{- $name := .Name -}}
+  {{- range .Children -}}
+    {{- if hasPrefix $here .URL }}{{ $section = $name }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $section -}}

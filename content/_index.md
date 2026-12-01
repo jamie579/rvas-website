@@ -1,11 +1,39 @@
 +++
 title = 'Home'
 description = 'The Rivelin Valley Allotment Society, a friendly community of growers at Roscoe Plantation Allotments in Sheffield.'
-lead = 'Building a community in the valley to promote gardening'
+headline = 'Growing in the Rivelin Valley'
+lead = 'At Roscoe Plantation Allotments in Sheffield, we grow on our own plots and tend a community plot together.'
+benefits = [
+  'Community growing for members',
+  'Free woodchip and manure, when available',
+  'National Allotment Society membership',
+  'Public liability insurance for each plot',
+  'An “hour of power” to help new tenants get started',
+  'Monthly meetings and social events',
+  'Shared knowledge and gardening support',
+]
+
+[[guide]]
+title = 'Society calendar'
+page = 'calendar/'
+note = 'Plant sales, working parties, the summer barbecue and the annual fuddle.'
+
+[[guide]]
+title = 'Tool Library'
+page = 'tool-library/'
+note = 'Inductions, printable checklists and tool manuals.'
+
+[[guide]]
+title = 'Society news'
+page = 'news/'
+note = 'Manure deliveries, committee updates and news from members.'
+
+[[guide]]
+title = 'Our history'
+page = 'history/'
+note = 'Roscoe began in 1902: over 100 years of growing on Sheffield’s first statutory allotment site.'
 +++
 
-We are a friendly group of gardeners in the Rivelin Valley. Most of us have our own plots, but there is also a shared community plot and continuity beds for anyone who prefers growing at a smaller scale, wants to learn more, or just fancies some practice. Whether you are an old hand or picking up a trowel for the first time, you will find people here glad to share what they know.
+Not everyone wants a whole plot. Our [continuity beds](/about/#the-community-plot) are small growing spaces where you can get some practice, and there’s usually someone nearby who’s glad to share what they know.
 
-RVAS is a hands-on society; we learn, share and muck in together, and good friendships come up along with the vegetables.
-
-If that sounds like your sort of thing, find out how to [join us](/join/) or [volunteer with us](/volunteer/). Workplace teams, people interested in plot sharing and anyone who would like to help a member are welcome to get in touch. And if you are curious how people came to be gardening in this valley in the first place, [our history](/history/) goes back a surprisingly long way.
+We learn, share and muck in together, and good friendships come up along with the vegetables. If you’d like to [share a plot, bring a workplace team or lend someone a hand](/volunteer/), we’d be glad to hear from you.

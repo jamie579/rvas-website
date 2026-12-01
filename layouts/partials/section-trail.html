@@ -1,0 +1,5 @@
+<nav class="section-trail" aria-label="Breadcrumb">
+  <a href="{{ site.Home.RelPermalink }}">Home</a>
+  {{ with partial "nav-section.html" . }}<span>{{ . }}</span>{{ end }}
+  {{ if and .IsPage (eq .Section "news") }}{{ with site.GetPage "/news" }}<a href="{{ .RelPermalink }}">News</a>{{ end }}{{ end }}
+</nav>

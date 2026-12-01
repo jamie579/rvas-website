@@ -1,6 +1,5 @@
 /* The garden — a living border for the whole page.
-   Two page-length canvases: an under-layer (behind the writing, above the
-   paper) and a sparse over-layer that occasionally crosses a card edge.
+   Two page-length canvases: a leafy border and a lighter layer of tendrils.
    Stems grow once, put out leaves and tendrils as they go, and bloom where
    they stop. Vines steer around the writing. Small screens, touch-first
    devices and reduced-motion preferences keep the page free of vines.
@@ -46,24 +45,16 @@
   };
 
   /* a stem: gentler jitter than a tentacle, a slow upward want,
-     and tendril curls that wind themselves tight.
-     Given a guide (a river's course, as waypoints), it follows it,
-     wobbling like water, then grows free once the course is run. */
-  function makeStem(x0,y0,ang0,len0,segs,alpha,repulsors,W,H,tendril,guide){
+     and tendril curls that wind themselves tight. */
+  function makeStem(x0,y0,ang0,len0,segs,alpha,repulsors,W,H,tendril,girth=1){
     const pts=[[x0,y0]], angs=[ang0];
-    let x=x0,y=y0,ang=ang0,len=len0,curl=0,gi=0;
-    const heliotropism = (tendril||guide) ? 0 : .006+Math.random()*.01;
+    let x=x0,y=y0,ang=ang0,len=len0,curl=0;
+    const heliotropism = tendril ? 0 : .006+Math.random()*.01;
     for(let i=0;i<segs;i++){
-      const guiding = guide && gi<guide.length;
-      ang += (Math.random()-.5)*(guiding?.09:.13) + curl;
+      ang += (Math.random()-.5)*.13 + curl;
       ang += angleDiff(-Math.PI/2,ang)*heliotropism;      /* stems want the sun */
-      if (guiding){
-        const tx=guide[gi][0]-x, ty=guide[gi][1]-y;
-        ang += angleDiff(Math.atan2(ty,tx),ang)*.3;       /* rivers know their course */
-        if (Math.hypot(tx,ty) < len*3.2) gi++;
-      }
       if (tendril) curl += .012;                           /* tendrils wind tight */
-      else if (!guiding){
+      else {
         if (Math.random()<.02) curl=(Math.random()<.5?1:-1)*(.03+Math.random()*.08);
         if (Math.random()<.05) curl*=.5;
       }
@@ -84,67 +75,8 @@
       pts.push([x,y]); angs.push(ang); len*=.997;
     }
     return {pts,angs,alpha,tendril,drawn:1,delay:Math.floor(Math.random()*90),
-            parent:null,spawnI:0,len0,girth:guide?1.7:1,leafSide:Math.random()<.5?1:-1,
+            parent:null,spawnI:0,len0,girth,leafSide:Math.random()<.5?1:-1,
             flower:FLOWERS[Math.floor(Math.random()*FLOWERS.length)]};
-  }
-
-  /* the rivers of Sheffield, roughly: the Don running north to centre and
-     away north-east; the Loxley and the Rivelin from the west; the Porter
-     from the south-west; the Sheaf from the south. All meet the Don. */
-  const RIVERS = [
-    {name:'Don',     labelAt:.22, pts:[[.30,.02],[.36,.13],[.44,.26],[.52,.38],[.55,.44],[.66,.40],[.80,.30],[.98,.14]]},
-    {name:'Loxley',  labelAt:.38, pts:[[.02,.18],[.14,.22],[.27,.28],[.40,.35],[.50,.41],[.55,.44]]},
-    {name:'Rivelin', labelAt:.30, pts:[[.00,.32],[.12,.33],[.25,.35],[.37,.39],[.48,.42],[.55,.44]]},
-    {name:'Porter',  labelAt:.40, pts:[[.04,.78],[.15,.70],[.28,.61],[.41,.52],[.51,.47],[.55,.44]]},
-    {name:'Sheaf',   labelAt:.42, pts:[[.47,.97],[.50,.84],[.52,.70],[.54,.57],[.55,.44]]},
-  ];
-  const CONFLUENCE = [.55,.44];
-
-  /* map annotations: hydronyms in blue italic, written in letter by letter
-     once their river has grown, the old-map way */
-  const INKBLUE = [91,110,160];
-  function labelPos(guide, frac){
-    let total=0; const segs=[];
-    for(let i=1;i<guide.length;i++){
-      const L=Math.hypot(guide[i][0]-guide[i-1][0], guide[i][1]-guide[i-1][1]);
-      segs.push(L); total+=L;
-    }
-    let want=total*frac;
-    for(let i=0;i<segs.length;i++){
-      if (want<=segs[i]){
-        const f=want/segs[i];
-        const ax=guide[i][0]+(guide[i+1][0]-guide[i][0])*f;
-        const ay=guide[i][1]+(guide[i+1][1]-guide[i][1])*f;
-        let ang=Math.atan2(guide[i+1][1]-guide[i][1], guide[i+1][0]-guide[i][0]);
-        if (Math.abs(ang)>Math.PI/2) ang+=Math.PI;   /* keep the words upright */
-        return {x:ax,y:ay,ang};
-      }
-      want-=segs[i];
-    }
-    return {x:guide[0][0],y:guide[0][1],ang:0};
-  }
-  function drawLabelChar(x,lab){
-    const ch=lab.name[lab.shown];
-    x.save();
-    x.translate(lab.x,lab.y); x.rotate(lab.ang);
-    x.font='italic 15px Georgia, "Times New Roman", serif';
-    x.fillStyle=rgba(INKBLUE,.8);
-    const adv=lab.shown===0?0:x.measureText(lab.name.slice(0,lab.shown)).width;
-    x.fillText(ch, adv, -9);
-    x.restore();
-    lab.shown++;
-  }
-  function drawConfluence(x,cx,cy){
-    x.strokeStyle=rgba(INKBLUE,.85); x.lineWidth=1.4;
-    x.beginPath(); x.arc(cx,cy,4.5,0,7); x.stroke();
-    x.fillStyle=rgba(INKBLUE,.85);
-    x.beginPath(); x.arc(cx,cy,1.8,0,7); x.fill();
-    x.font='600 9.5px Jost, sans-serif';
-    x.textAlign='center';
-    const label='S H E F F I E L D';
-    x.fillStyle=rgba(INKBLUE,.75);
-    x.fillText(label, cx, cy+18);
-    x.textAlign='start';
   }
 
   function stemHue(y,f){
@@ -327,7 +259,7 @@
     const anchor = document.querySelector('main');
     if (!anchor) return;
     canvasTop = anchor.offsetTop;        /* the garden starts below the header */
-    const totalH = document.body.scrollHeight - canvasTop;
+    const totalH = anchor.offsetHeight;
     if (totalH < 300) return;
     const dpr = Math.min(devicePixelRatio||1, 1.5);
     const ctxs = [under,over].map(cv=>{
@@ -345,9 +277,9 @@
     });
 
     /* the writing is protected; cards only gently deflect */
-    const textR  = [...document.querySelectorAll('.hero h1, .hero-lead, .hero-kicker, .hero-actions, .page-header, .prose, .post-list, .benefits h2')]
+    const textR  = [...document.querySelectorAll('.hero-copy, .river-plate, .page-header, .prose, .post-list, .benefits-intro, .benefit-list, .field-index')]
                    .map(el=>({...pageRect(el), strength:.6, influence:65}));
-    const boxesR = [...document.querySelectorAll('.chip, .card, .photo-grid li')]
+    const boxesR = [...document.querySelectorAll('.card, .photo-grid li, .month')]
                    .map(el=>({...pageRect(el), strength:.16, influence:26}));
     const underRep = [...textR, ...boxesR.map(r=>({...r,strength:.08}))];
     const overRep  = [...textR.map(r=>({...r,strength:.9})), ...boxesR];
@@ -361,35 +293,14 @@
     };
     const underTs = mkSet(ctxs[0], underRep, 1);
 
-    /* first growth: the five rivers, each a guided vine.
-       On wide screens they take the open ground beside the writing;
-       on narrow ones, the whole width. */
-    let rx0 = 0, rx1 = W;
-    const col = document.querySelector('.hero-lead, .prose, .post-list');
-    if (col){
-      const cr = pageRect(col);
-      if (W - (cr.x + cr.w) > 380){ rx0 = cr.x + cr.w + 30; rx1 = W - 8; }
-    }
-    const riverStems = [];
-    RIVERS.forEach(course=>{
-      const guide = course.pts.map(p=>[rx0 + p[0]*(rx1-rx0), p[1]*H]);
-      let pathLen = 0;
-      for(let i=1;i<guide.length;i++)
-        pathLen += Math.hypot(guide[i][0]-guide[i-1][0], guide[i][1]-guide[i-1][1]);
-      const len0 = 10+Math.random()*2;
-      const segs = Math.floor(pathLen/len0*1.25) + 30;
-      const a0 = Math.atan2(guide[1][1]-guide[0][1], guide[1][0]-guide[0][0]);
-      const t = makeStem(guide[0][0],guide[0][1],a0,len0,segs,1,underRep,W,H,false,guide.slice(1));
-      t.delay = Math.floor(Math.random()*30);
-      t.label = {...labelPos(guide, course.labelAt), name:course.name, shown:0};
-      riverStems.push(t);
-      underTs.push(t); branch(t,0,underRep,W,H,underTs);
+    const positions = full ? [.05, .26, .48, .7] : [.12, .58];
+    positions.forEach((position, index) => {
+      const left = index % 2 === 0;
+      const shoot = makeStem(left ? 8 : W-8, H*position, Math.PI/2+(left ? -.33 : .33),
+        7.6, full ? 76 : 65, .7, underRep, W, H, false, 1.2);
+      underTs.push(shoot); branch(shoot,0,underRep,W,H,underTs);
     });
-    jobs[0].rivers = riverStems;
-    jobs[0].confluence = [rx0 + CONFLUENCE[0]*(rx1-rx0), CONFLUENCE[1]*H];
-    jobs[0].confluenceDrawn = false;
 
-    /* then the ordinary garden filling in around them */
     const bottomN = full ? 3 : 2;
     for(let i=0;i<bottomN;i++){
       const t=makeStem(W*(.06+Math.random()*.88),H-6,-Math.PI/2+(Math.random()-.5)*.7,
@@ -409,27 +320,6 @@
   }
 
   let frames = 0;
-  function annotate(job){
-    /* once a river is fully grown, write its name in; when all five are
-       done, mark the confluence */
-    if (!job.rivers) return false;
-    let busy=false;
-    if (frames%3===0){
-      job.rivers.forEach(t=>{
-        try{
-          if (t.drawn>=t.pts.length && t.label.shown<t.label.name.length){
-            drawLabelChar(job.x, t.label); busy=true;
-          }
-        }catch(e){ t.label.shown=t.label.name.length; }
-      });
-    } else busy = job.rivers.some(t=>t.drawn>=t.pts.length && t.label.shown<t.label.name.length);
-    if (!job.confluenceDrawn &&
-        job.rivers.every(t=>t.drawn>=t.pts.length && t.label.shown>=t.label.name.length)){
-      try{ drawConfluence(job.x, job.confluence[0], job.confluence[1]); }catch(e){}
-      job.confluenceDrawn = true;
-    }
-    return busy;
-  }
   function kick(){
     if (running || calmGarden.matches || document.hidden || !jobs.length) return;
     running=true;
@@ -446,7 +336,6 @@
             if (t.drawn<t.pts.length) alive=true;
           }catch(e){ t.drawn = t.pts.length; }
         });
-        if (annotate(job)) alive=true;
       });
       if (alive) frameId = requestAnimationFrame(step); else running=false;
     };
@@ -463,16 +352,6 @@
           while(t.drawn<t.pts.length){ drawSeg(job.x,t,t.drawn); t.drawn++; }
         }catch(e){ t.drawn=t.pts.length; }
       });
-      if (job.rivers){
-        job.rivers.forEach(t=>{
-          try{ while(t.label.shown<t.label.name.length) drawLabelChar(job.x,t.label); }
-          catch(e){ t.label.shown=t.label.name.length; }
-        });
-        if (!job.confluenceDrawn){
-          try{ drawConfluence(job.x, job.confluence[0], job.confluence[1]); }catch(e){}
-          job.confluenceDrawn = true;
-        }
-      }
     });
   }
 

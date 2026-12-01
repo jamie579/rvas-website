@@ -11,7 +11,7 @@ All the words live in `content/` as Markdown files:
 
 | File | Page |
 |---|---|
-| `content/_index.md` | Home page intro text |
+| `content/_index.md` | Home page headline, practical links, membership benefits and introduction |
 | `content/about.md` | About us |
 | `content/history.md` | Our history |
 | `content/join.md` | Join us |
@@ -113,7 +113,37 @@ responder-entered email, **Always** response copies, RVAS notifications and
 private response sheet are configured as for the other individual forms.
 The printable record asks members to return it to the Tool Librarian.
 
-### Garden animation
+### Navigation, rivers and garden
+
+The three navigation groups and their pages are defined in `hugo.toml`.
+Contact and Join us stay in the masthead. The same navigation works without
+JavaScript. The home page has a separate short index for frequently used pages.
+
+The home-page map opens on Sheffield’s five rivers. Click the map or use the
+zoom control to switch to a three-times closer view of the Rivelin at Roscoe;
+the same control returns to Sheffield. Both views work without JavaScript.
+The dashed ring marks a general area, not a boundary or entrance. Its centre
+was checked against the **Roscoe Plantation Allotment** (not Roscoe Bank) entry
+in [Sheffield City Council’s allotments dataset](https://www.data.gov.uk/dataset/8a95d301-f8fc-4f66-a18d-1fb2c30831dd/sheffield-allotments)
+and rounded to the nearest 250 m. `data/roscoe_map.toml` stores only the
+generalised position and display settings in map units (25 m each). No plot
+or site geometry is included. The decorative background stays unmarked.
+
+Both map views and the background use the same local river and contour paths.
+The SVGs need no map service and remain visible without animation.
+The geometry comes from [OS Open Rivers](https://www.ordnancesurvey.co.uk/products/os-open-rivers)
+and the 50 m grid from [OS Terrain 50](https://www.ordnancesurvey.co.uk/products/os-terrain-50),
+under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+Contains OS data © Crown copyright and database right 2026.
+
+Hugo uses the checked-in `assets/maps/sheffield.json`; normal builds need no
+Python or downloads. To refresh the geometry, use the national OS Open Rivers
+ESRI Shapefile ZIP and OS Terrain 50 ASCII Grid ZIP, with `pyshp`, `shapely`,
+`numpy` and `contourpy` installed, then review the labels and attribution:
+
+```sh
+python3 scripts/sheffield-relief.py path/to/rivers.zip path/to/terrain.zip > assets/maps/sheffield.json
+```
 
 The growing garden runs once on larger screens with a fine pointer. It is
 disabled at widths up to 900px, on touch-first devices and when reduced motion

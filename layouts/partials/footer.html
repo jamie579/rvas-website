@@ -16,7 +16,9 @@
     </div>
   </div>
   <div class="wrap footer-note">
-    <p>Building a community in the valley to promote gardening.</p>
+    <div><p>Building a community in the valley to promote gardening.</p>
+      {{ if not .IsHome }}<p class="map-credit">Map: Contains OS data © Crown copyright and database right 2026.</p>{{ end }}
+    </div>
     <svg class="stamp" viewBox="0 0 120 120" width="110" height="110" role="img" aria-label="Grown in Sheffield since 1902">
       <defs>
         <path id="stamp-arc" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>

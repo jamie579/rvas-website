@@ -1,14 +1,25 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{{ "/" | relURL }}">
-      <img src="{{ "images/logo.png" | relURL }}" alt="Rivelin Valley Allotment Society logo" width="52" height="52">
+      <img src="{{ "images/logo.png" | relURL }}" alt="" width="52" height="52">
       <span class="brand-name">Rivelin Valley<br>Allotment Society</span>
     </a>
     <nav class="site-nav" aria-label="Main navigation">
-      {{ $current := . }}
+      {{ $here := .RelPermalink }}
+      {{ $section := partial "nav-section.html" . }}
       {{ range site.Menus.main }}
-      <a href="{{ .URL | relURL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ if .HasChildren }}
+        <details class="nav-group" name="site-sections">
+          <summary{{ if eq $section .Name }} class="active-section"{{ end }}>{{ .Name }}</summary>
+          <ul>
+            {{ range .Children }}<li><a href="{{ .URL }}"{{ if eq $here .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>{{ end }}
+          </ul>
+        </details>
+        {{ else }}
+        <a href="{{ .URL }}"{{ if eq $here .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
       {{ end }}
     </nav>
+    {{ with site.GetPage "/join" }}<a class="nav-join" href="{{ .RelPermalink }}"{{ if eq $here .RelPermalink }} aria-current="page"{{ end }}>Join us</a>{{ end }}
   </div>
 </header>

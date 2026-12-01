@@ -11,15 +11,18 @@
   <link rel="preload" href="{{ "fonts/jost-var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ (partialCached "atlas-asset.html" "ground" "ground").Publish }}
 </head>
 <body data-garden="{{ if .IsHome }}full{{ else }}sparse{{ end }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   {{ partial "header.html" . }}
   <canvas id="garden-under" aria-hidden="true"></canvas>
   <canvas id="garden-over" aria-hidden="true"></canvas>
-  <main class="z">
+  <main id="main-content" tabindex="-1" class="z">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  <script src="{{ "js/navigation.js" | relURL }}" defer></script>
   <script src="{{ "js/garden.js" | relURL }}" defer></script>
 </body>
 </html>

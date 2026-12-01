@@ -1,0 +1,3 @@
+{{ $geometry := resources.Get "maps/sheffield.json" | transform.Unmarshal }}
+{{ $asset := resources.Get "maps/sheffield.svg" | resources.ExecuteAsTemplate (printf "images/sheffield-%s.svg" .) (dict "view" . "geometry" $geometry "roscoe" site.Data.roscoe_map) }}
+{{ return $asset }}

@@ -1,7 +1,8 @@
 {{ define "main" }}
 <div class="wrap page">
-  <div class="paper" style="max-width: 46rem;">
+  <div class="paper paper-intro">
     <header class="page-header">
+      {{ partial "section-trail.html" . }}
       <h1>{{ .Title }}</h1>
       {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
     </header>

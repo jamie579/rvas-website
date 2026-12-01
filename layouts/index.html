@@ -1,49 +1,58 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="wrap hero-inner">
-    <p class="hero-kicker">Roscoe Plantation Allotments · Rivelin Valley · Sheffield</p>
-    <h1>Building a <span class="accent">community</span> in the valley to promote gardening</h1>
-    <div class="hero-lead">{{ .Content }}</div>
+<section class="hero wrap" aria-labelledby="welcome-title">
+  <div class="valley-intro">
+    <h1 id="welcome-title">{{ .Params.headline }}</h1>
+    <p class="hero-lead">{{ .Params.lead }}</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ "join/" | relURL }}">Join us · £5 a year</a>
-      <a class="btn btn-ghost" href="{{ "volunteer/" | relURL }}">Volunteer with us</a>
+      <a class="btn btn-primary" href="{{ "join/" | relURL }}">Join the society</a>
+      <a class="text-link" href="{{ "volunteer/" | relURL }}">Volunteer with us</a>
     </div>
   </div>
+  <figure class="river-plate">
+    {{ $overview := partialCached "atlas-asset.html" "rivers" "rivers" }}
+    {{ $closeup := partialCached "atlas-asset.html" "roscoe" "roscoe" }}
+    <details class="river-zoom">
+      <summary aria-labelledby="river-zoom-action" aria-describedby="river-key">
+        <span class="river-frame" style="--roscoe-x: {{ div (mul site.Data.roscoe_map.x 100.0) 600 }}%; --roscoe-y: {{ div (mul site.Data.roscoe_map.y 100.0) 400 }}%; --roscoe-zoom: {{ site.Data.roscoe_map.zoom }}">
+          <img class="river-overview" src="{{ $overview.RelPermalink }}" width="600" height="400" alt="Sheffield’s five rivers: the Don, Loxley, Rivelin, Porter Brook and Sheaf.">
+          <img class="river-detail" src="{{ $closeup.RelPermalink }}" width="600" height="400" alt="The Rivelin Valley around Roscoe Plantation Allotments, with Malin Bridge to the north-east.">
+        </span>
+        <span class="river-toolbar">
+          <span class="river-title"><span class="when-wide">Sheffield’s five rivers</span><span class="when-close">The Rivelin at Roscoe</span></span>
+          <span class="river-action" id="river-zoom-action"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.8"/><path d="m12.4 12.4 5 5M5.6 8h4.8"/><path class="when-wide" d="M8 5.6v4.8"/></svg><span class="when-wide">Zoom in to Roscoe</span><span class="when-close">Back to Sheffield</span></span>
+        </span>
+      </summary>
+      <p class="river-description">The close-up shows where the Rivelin meets the Loxley at Malin Bridge.</p>
+    </details>
+    <figcaption><span id="river-key">Approximate location<span class="river-description"> of Roscoe Plantation Allotments beside the Rivelin, south-west of Malin Bridge.</span></span><small>Contains OS data © Crown copyright and database right 2026.</small></figcaption>
+  </figure>
 </section>
 
-<section class="benefits">
-  <div class="wrap">
-    <h2>What members get</h2>
-    <ul class="benefit-grid">
-      <li class="chip chip-green">£5 per year, per plot</li>
-      <li class="chip chip-peach">Community growing for members</li>
-      <li class="chip chip-blue">Free woodchip and manure, when available</li>
-      <li class="chip chip-pink">National Allotment Society membership</li>
-      <li class="chip chip-yellow">Public liability insurance for each plot</li>
-      <li class="chip chip-green">An “hour of power” to help new tenants get started</li>
-      <li class="chip chip-blue">Monthly meetings and social events</li>
-      <li class="chip chip-pink">Shared knowledge and gardening support</li>
-    </ul>
+<div class="home-spread">
+  <div class="wrap spread-inner">
+    <section class="welcome" aria-labelledby="roscoe-title">
+      <h2 id="roscoe-title">Life at Roscoe</h2>
+      <div class="prose">{{ .Content }}</div>
+      <figure class="plot-photo">
+        <img src="{{ "images/gallery/hedge-laying-3.jpg" | relURL }}" width="1600" height="1200" loading="lazy" alt="Gloved hands bending a partly cut stem into the hedge.">
+        <figcaption>Hedge-laying at Roscoe, autumn 2023. <a href="{{ "gallery/" | relURL }}">More photographs</a></figcaption>
+      </figure>
+    </section>
+    <nav class="field-index" aria-labelledby="field-title">
+      <h2 id="field-title">Around the plots</h2>
+      <dl>{{ range .Params.guide }}
+        <div><dt><a href="{{ .page | relURL }}">{{ .title }}</a></dt><dd>{{ .note }}</dd></div>
+      {{ end }}</dl>
+    </nav>
   </div>
-</section>
+</div>
 
-<section class="home-cards">
-  <div class="wrap card-grid">
-    <a class="card" href="{{ "history/" | relURL }}">
-      <h3>Over 100 years of growing</h3>
-      <p>Roscoe was Sheffield’s first statutory allotment site, opened in 1902. Read the story of the valley, its mills and its gardens.</p>
-      <span class="card-link">Our history →</span>
-    </a>
-    <a class="card" href="{{ "news/" | relURL }}">
-      <h3>News &amp; events</h3>
-      <p>Plant sales, working parties, manure deliveries, the summer barbecue and the annual fuddle: what’s coming up and what we’ve been doing.</p>
-      <span class="card-link">Latest news →</span>
-    </a>
-    <a class="card" href="{{ "volunteer/" | relURL }}">
-      <h3>A helping hand goes a long way</h3>
-      <p>Bring your workplace for a volunteer day, help an existing member, or explore sharing the work of a plot. Beginners welcome.</p>
-      <span class="card-link">Volunteer with us →</span>
-    </a>
+<section class="benefits wrap" aria-labelledby="members-title">
+  <div class="benefits-intro">
+    <h2 id="members-title">What members get</h2>
+    <p>Society membership is £5 a year per plot.</p>
+    <a class="text-link" href="{{ "join/" | relURL }}">How to join</a>
   </div>
+  <ul class="benefit-list">{{ range .Params.benefits }}<li>{{ . }}</li>{{ end }}</ul>
 </section>
 {{ end }}
