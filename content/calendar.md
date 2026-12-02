@@ -64,7 +64,7 @@ note = 'The last general meeting of the season, and the autumn manure delivery a
 [[months]]
 name = 'November'
 season = 'autumn'
-note = 'Working-party weather: hedge-laying, tidying, and the bonfire if the year brings one.'
+note = 'Working-party weather: hedge-laying and tidying.'
 
 [[months]]
 name = 'December'
