@@ -1,22 +1,62 @@
 {{ define "main" }}
-<div class="wrap page">
-  <div class="paper paper-intro">
-    <header class="page-header">
+<div class="wrap page photo-walk">
+  <header class="walk-intro" id="gallery-start">
+    <div>
       {{ partial "section-trail.html" . }}
-      <h1>{{ .Title }}</h1>
-      {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
-    </header>
-    <div class="prose">{{ .Content }}</div>
-  </div>
-  <ul class="photo-grid">
-    {{ range .Params.photos }}
-    <li>
-      <a href="{{ relURL (strings.TrimPrefix "/" .src) }}">
-        <img src="{{ relURL (strings.TrimPrefix "/" .src) }}" alt="{{ .caption }}" loading="lazy">
-      </a>
-      <p class="photo-caption">{{ .caption }}</p>
-    </li>
+      <h1>{{ .Params.walkTitle }}</h1>
+      <p class="lead">{{ .Params.lead }}</p>
+    </div>
+    <nav class="walk-index" aria-label="Photo walk stops">
+      <p>Five stops on the plots</p>
+      <ol>
+        {{ range .Params.stops }}<li><a href="#{{ anchorize .title }}">{{ .title }}</a></li>{{ end }}
+      </ol>
+      <a href="#hedge-laying">Also in the gallery: hedge-laying</a>
+    </nav>
+  </header>
+  <div data-photo-collection>
+    {{ range $stopIndex, $stop := .Params.stops }}
+    <section class="walk-stop" aria-labelledby="{{ anchorize .title }}">
+      <header class="walk-heading">
+        <div><span>Stop {{ add $stopIndex 1 }}</span><h2 id="{{ anchorize .title }}">{{ .title }}</h2></div>
+        <p>{{ .intro }}</p>
+      </header>
+      <div class="walk-grid">
+        {{ range $photoIndex, $photo := .photos }}
+        {{ $full := printf "images/gallery/walk/%s.webp" .file }}
+        {{ $thumb := printf "images/gallery/walk/thumbs/%s.webp" .file }}
+        {{ $size := images.Config (printf "static/%s" $thumb) }}
+        <figure>
+          <a href="{{ $full | relURL }}" data-photo><img src="{{ $thumb | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .alt }}" loading="{{ cond (and (eq $stopIndex 0) (eq $photoIndex 0)) "eager" "lazy" }}" decoding="async"></a>
+          <figcaption>{{ .caption }}</figcaption>
+        </figure>
+        {{ end }}
+      </div>
+    </section>
     {{ end }}
-  </ul>
+  </div>
+  <section class="walk-stop" aria-labelledby="hedge-laying" data-photo-collection>
+    <header class="walk-heading">
+      <div><span>From the archive</span><h2 id="hedge-laying">Hedge-laying</h2></div>
+      <p>Autumn working day, 2023. A closer look at the cuts, bends and colour in the new hedge line.</p>
+    </header>
+    <div class="walk-grid">
+      {{ range .Params.photos }}
+      {{ $src := strings.TrimPrefix "/" .src }}
+      {{ $size := images.Config (printf "static/%s" $src) }}
+      <figure>
+        <a href="{{ $src | relURL }}" data-photo><img src="{{ $src | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .caption }}" loading="lazy" decoding="async"></a>
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
+      {{ end }}
+    </div>
+  </section>
+  <div class="prose walk-end"><a href="#gallery-start">Back to the five stops</a>{{ .Content }}</div>
 </div>
+<dialog class="photo-viewer" aria-label="Full-size photograph">
+  <div class="viewer-bar"><span data-position></span><button type="button" data-close autofocus>Close</button></div>
+  <img data-full-image alt="">
+  <div class="viewer-bar"><span data-caption aria-live="polite"></span><div class="viewer-controls"><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button></div></div>
+</dialog>
+<script src="{{ "js/gallery.js" | relURL }}" defer></script>
 {{ end }}
